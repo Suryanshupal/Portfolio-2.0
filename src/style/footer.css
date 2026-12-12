@@ -1,0 +1,96 @@
+.footer {
+  border: 2px solid black;
+  background-color: #111;
+  z-index: 999 !important;
+  color: #ccc;
+  padding: 40px 20px;
+  height: 30vh;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.footer-container {
+  max-width: 1100px;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.footer-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.footer-section.left .icon-links {
+  display: flex;
+  gap: 20px;
+  font-size: 1.5rem;
+}
+
+.footer-section.left .icon-links a {
+  color: #ccc;
+  transition: color 0.3s;
+}
+
+.footer-section.left .icon-links a:hover {
+  color: #fff;
+}
+
+.footer-section.left .email,
+.footer-section.left .location {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+}
+
+.footer-section.center {
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+.footer-section.center .highlight {
+  color: #61dafb;
+}
+
+.footer-section.right {
+  display: flex;
+  justify-content: center;
+}
+
+.scroll-top-btn {
+  background: none;
+  border: none;
+  color: #ccc;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+
+.scroll-top-btn:hover {
+  color: white;
+}
+
+@media (min-width: 768px) {
+  .footer-container {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-section {
+    align-items: flex-start;
+  }
+
+  .footer-section.center {
+    text-align: center;
+  }
+
+  .footer-section.right {
+    justify-content: flex-end;
+  }
+}

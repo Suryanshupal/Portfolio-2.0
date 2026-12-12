@@ -1,0 +1,350 @@
+.full-hero {
+  background-color: #91e9f8;
+  background-image: url("https://img.freepik.com/free-vector/watercolor-background-design_1116-118.jpg?ga=GA1.1.1584201281.1746352859&semt=ais_hybrid&w=740");
+  background-repeat: no-repeat;
+  background-size:cover ;
+}
+.hero {
+  /* background-color: rgb(203, 239, 245); */
+  height: auto;
+  padding: 200px 0 0 100px;
+  /* border: 2px solid red; */
+}
+
+.hero-header {
+  display: flex;
+  justify-content: space-between;
+  /* border: 2px solid red; */
+  padding: 20px 0px;
+}
+
+.heading-container {
+  height: 60px;
+  /* border: 2px solid black; */
+  overflow: hidden;
+  position: relative;
+  width: fit-content;
+  margin-bottom: 20px;
+}
+
+.heading-slider {
+  /* border: 2px solid fuchsia; */
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.8s ease-in-out;
+}
+
+
+/* FROM HERE */
+.profile-img-here{
+  width: 37vh;
+  height: 37vh;
+  overflow: hidden;
+  border-radius: 50%;
+  
+}
+.profile-img-here img{
+  width: 100%; 
+  height: 100%; 
+  object-fit: cover;
+}
+
+.profile-img {
+  /* overflow: hidden; */
+  margin-right: 200px;
+  width: 37vh;
+  height: 37vh;
+  border: none;
+  outline: none;
+  color: #fff;
+  background: #111;
+  cursor: pointer;
+  position: relative;
+  z-index: 0;
+  border-radius: 50%;
+}
+
+.profile-img:before {
+  content: '';
+  background: linear-gradient(45deg, #024441, #f8f6f6, #093533, #fafbfb, #024b47, #fafbfb, #014a46, #fafbfb, #034f4b);
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  background-size: 500%;
+  z-index: -1;
+  filter: blur(5px);
+  width: calc(100% + 10px);
+  height: calc(100% + 10px);
+  animation: glowing 50s linear infinite;
+  opacity: 0;
+  transition: opacity .1s ease-in-out;
+  border-radius: 50%;
+}
+
+.profile-img:active {
+  color: #000
+}
+
+.profile-img:active:after {
+  background: transparent;
+}
+
+/* here remove :hover then it will always ative */
+.profile-img:before {
+  opacity: 1;
+}
+
+.profile-img:after {
+  z-index: -1;
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: rgb(255, 65, 147);
+  left: 0;
+  top: 0;
+  border-radius: 50%;
+}
+
+@keyframes glowing {
+  0% {
+    background-position: 0 0;
+  }
+
+  50% {
+    background-position: 400% 0;
+  }
+
+  100% {
+    background-position: 0 0;
+  }
+}
+
+/* TILL HERE profile */
+
+.heading-text {
+  /* border: 2px solid red; */
+  height: 60px;
+  /* margin: 10px; */
+  display: flex;
+  align-items: center;
+  font-size: 4rem;
+  font-weight: bolder;
+  color: #023b46;
+}
+
+.hero h1 {
+  font-size: 3.5rem;
+  font-weight: 500;
+  margin: 0px;
+  /* border: 2px solid red; */
+}
+
+@media (max-width: 768px) {
+  .hero h1 {
+    font-size: 2rem;
+    font-weight: 500;
+    margin: 0px;
+  }
+
+  .heading-text {
+    font-size: 2rem;
+    /* border: 2px solid red; */
+    height: 60px;
+    font-weight: bolder;
+    color: #111;
+  }
+
+  .heading-container {
+    height: 60px;
+    margin: 0;
+    /* border: 2px solid gray; */
+  }
+
+  education-tracker .profile-img {
+    border: 2px solid red;
+    width: 20vh;
+    height: 20vh;
+    margin-right: 100px;
+    overflow: hidden;
+    border-radius: 50%;
+  }
+}
+
+.quote {
+  font-size: 2rem;
+  text-align: center;
+  padding: 40px 50px;
+  margin: 40px 50px;
+  color: rgb(4, 80, 113);
+  /* border: 2px solid red; */
+
+}
+
+.project {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding: 50px;
+  gap: 36px;
+  /* border: 2px solid blue; */
+}
+
+.slide-in-panel {
+  right: 0;
+  width: 50vw;
+  height: 100vh;
+  background-image: url("https://img.freepik.com/free-vector/dark-blue-blurred-background_1034-589.jpg?ga=GA1.1.1584201281.1746352859&semt=ais_hybrid&w=740");
+  background-repeat: no-repeat;
+  background-size:cover;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.4s ease-out;
+  z-index: 2;
+}
+
+.slide-content {
+  padding: 2rem;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  width: 100%;
+  max-width: 620px;
+}
+
+.slide-glass-box {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 16px;
+  padding: 20px 24px;
+  box-shadow:
+    0 12px 32px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.slide-glass-box h2 {
+  margin: 0 0 10px;
+  font-size: 1.45rem;
+  color: #ffffff;
+}
+
+.slide-glass-box p {
+  margin: 6px 0;
+  color: rgba(255, 255, 255, 0.9);
+  line-height: 1.55;
+  font-size: 0.96rem;
+}
+
+.education-tracker {
+  /* border: 2px solid violet; */
+  /* background-color: rgb(203, 239, 245); */
+  transition: opacity 0.5s ease;
+  /* border: 2px solid black; */
+}
+
+.education-tracker {
+  padding: 50px 0 0 50px;
+}
+
+.tracker-bar-vertical {
+  overflow: hidden;
+  /* border: 2px solid red; */
+  min-height: 220px;
+  height: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  position: relative;
+  padding-left: 20px;
+  padding-bottom: 12px;
+  margin-top: 16px;
+}
+
+.tracker-line {
+  /* border: 2px solid blue; */
+  /* height: 400px; */
+  position: absolute;
+  left: 27px;
+  top: 0;
+  width: 4px;
+  background-color: #2c8189;
+  z-index: 0;
+  transition: height 0.5s ease;
+}
+
+.tracker-step {
+  height: auto;
+  min-height: 64px;
+  padding-bottom: 20px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  position: relative;
+  z-index: 1;
+  /* Ensure it's above the line */
+}
+
+.tracker-step:last-child {
+  min-height: 32px;
+  padding-bottom: 0;
+}
+
+.tracker-step .circle {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: lightgray;
+  margin-top: 2px;
+  transition: background-color 0.4s ease;
+  z-index: 1;
+}
+
+.tracker-step.active .circle {
+  background-color:#2c8189;
+}
+
+.tracker-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.tracker-step p {
+  margin: 0;
+  font-size: 0.98rem;
+  color: #111;
+}
+
+.tracker-step .tracker-title {
+  font-weight: 600;
+}
+
+.tracker-step .tracker-year {
+  font-size: 0.86rem;
+  color: #444;
+}
+
+.tracker-bar-vertical::after {
+  content: '';
+  position: absolute;
+  left: -2px;
+  top: 0;
+  width: 4px;
+  /* height: calc(${100 - slideOffset}%); */
+  background-color: #0073e6;
+  transition: height 0.4s ease;
+  z-index: 0;
+}
+
+/* .footer {
+  background-color: #111;
+  color: white;
+  padding: 100px;
+  text-align: center;
+} */

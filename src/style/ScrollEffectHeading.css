@@ -1,0 +1,28 @@
+.train-heading {
+  font-size: 2.5rem;
+  font-weight: bold;
+  overflow: hidden;
+  white-space: nowrap;
+  transition: width 0.4s ease;
+  
+}
+
+.train-heading-inner {
+  display: inline-flex;
+  align-items: center;
+  transition: transform 0.4s ease;
+  
+}
+
+.static-text {
+  z-index: 2;
+  /* background-color: rgb(13, 22, 24);  */
+}
+
+.moving-text {
+  display: inline-block;
+  transition: transform 0.4s ease, opacity 0.4s ease;
+  white-space: nowrap;
+  z-index: 1;
+  margin-left: 4px;
+}
