@@ -1,17 +1,29 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { HiOutlineDocumentText, HiOutlineDocumentDownload } from 'react-icons/hi';
 import ProjectCard from '../components/ProjectCard.jsx';
+import Footer from './Footer.jsx';
 import { projects } from '../pages/ProjectSection.jsx';
 import Img from '../assets/img3.jpg'
 import '../style/hero.css';
-import '../style/footer.css';
-import { FaGithub, FaLinkedin, FaArrowUp } from 'react-icons/fa';
-import { HiOutlineDocumentText } from 'react-icons/hi';
-import { MdEmail } from 'react-icons/md';
-import { PiMapPinLineLight } from 'react-icons/pi';
 
 const Hero = () => {
   const [isFooterVisible, setFooterVisible] = useState(false);
-  const scrollToTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+  const [isResumeOpen, setResumeOpen] = useState(false);
+
+  useEffect(() => {
+    if (!isResumeOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setResumeOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [isResumeOpen]);
 
   const footerRef = useRef(null);
   const sidebarRef = useRef(null);
@@ -92,6 +104,13 @@ const Hero = () => {
 
             <h1>Code that Connects</h1>
             <h1>Design that Delivers</h1>
+            <button
+              type="button"
+              className="hero-resume-btn"
+              onClick={() => setResumeOpen(true)}
+            >
+              <HiOutlineDocumentText /> View Resume
+            </button>
           </div>
           <div className='profile-img'>
             <div className='profile-img-here'>
@@ -185,45 +204,90 @@ const Hero = () => {
           </div>
         </div>
       </div>
-      <div >
-        <footer className="footer" ref={footerRef}>
-          <div className="footer-container">
-            {/* Social Links */}
-            <div className="footer-section left">
-              <div className="icon-links">
-                <a href="https://github.com/suryanshuPal" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-                  <FaGithub />
-                </a>
-                <a href="https://linkedin.com/in/suryanshu-pal" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-                  <FaLinkedin />
-                </a>
-                <a href="/resume.pdf" target="_blank" rel="noopener noreferrer" aria-label="Resume">
-                  <HiOutlineDocumentText />
-                </a>
-              </div>
-              <div className="email">
-                <MdEmail /> <a href="mailto:suryanshupal7@gmail.com">suryanshupal7@gmail.com</a>
-              </div>
-              <div className="location">
-                <PiMapPinLineLight /> Meerut / Remote | India
-              </div>
-            </div>
+      <Footer ref={footerRef} />
 
-            {/* Center: Info */}
-            <div className="footer-section center">
-              <p>Built with <span className="highlight">React</span>, CSS & ❤️</p>
-              <p>© 2026 Suryanshu Pal · DevZone. All rights reserved.</p>
-            </div>
-
-            {/* Right: Scroll to Top */}
-            <div className="footer-section right">
-              <button className="scroll-top-btn" onClick={scrollToTop}>
-                <FaArrowUp /> Back to Top
-              </button>
-            </div>
-          </div>
-        </footer>
-      </div>
+      <AnimatePresence>
+        {isResumeOpen && (
+          <motion.div
+            className="resume-modal-backdrop"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.25 }}
+            onClick={() => setResumeOpen(false)}
+          >
+            <motion.div
+              className="resume-genie-window"
+              onClick={(e) => e.stopPropagation()}
+              initial={{
+                opacity: 0,
+                scaleX: 0.03,
+                scaleY: 0.03,
+                y: 260,
+                skewX: 14,
+                borderRadius: '50%',
+              }}
+              animate={{
+                opacity: 1,
+                scaleX: 1,
+                scaleY: 1,
+                y: 0,
+                skewX: 0,
+                borderRadius: '16px',
+              }}
+              exit={{
+                opacity: 0,
+                scaleX: 0.03,
+                scaleY: 0.03,
+                y: 260,
+                skewX: -12,
+                borderRadius: '50%',
+              }}
+              transition={{
+                duration: 0.48,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+            >
+              <div className="resume-window-bar">
+                <div className="mac-dots">
+                  <button
+                    type="button"
+                    className="mac-dot red"
+                    aria-label="Close resume"
+                    onClick={() => setResumeOpen(false)}
+                  />
+                  <span className="mac-dot yellow" />
+                  <span className="mac-dot green" />
+                </div>
+                <span className="resume-window-title">Suryanshu-pal.pdf</span>
+                <div className="resume-window-actions">
+                  <a
+                    className="resume-window-download"
+                    href="/resume/Suryanshu-pal.pdf"
+                    download="Suryanshu-pal.pdf"
+                  >
+                    <HiOutlineDocumentDownload /> Download
+                  </a>
+                  <button
+                    type="button"
+                    className="resume-window-close"
+                    onClick={() => setResumeOpen(false)}
+                    aria-label="Close"
+                  >
+                    ✕
+                  </button>
+                </div>
+              </div>
+              <div className="resume-window-body">
+                <iframe
+                  src="/resume/Suryanshu-pal.pdf#view=FitH"
+                  title="Suryanshu Pal Resume"
+                />
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
     </div>
   );

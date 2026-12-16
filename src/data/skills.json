@@ -1,0 +1,176 @@
+[
+  {
+    "id": "react",
+    "name": "React.js",
+    "icon": "react",
+    "category": "Frontend Architecture",
+    "level": "92%",
+    "experience": "2+ Years",
+    "tagline": "Component-driven interfaces with fluid state & motion",
+    "description": "Building scalable, responsive single-page applications using React 19, custom hooks, reusable component libraries, and smooth Framer Motion choreography.",
+    "highlights": [
+      "Designed modular UI component libraries for production EdTech platforms",
+      "Optimized rendering performance and responsive layouts across devices",
+      "Integrated complex multi-step assessment and dynamic user flows"
+    ],
+    "tools": [
+      "React 19",
+      "Hooks",
+      "Framer Motion",
+      "React Router",
+      "Redux Toolkit"
+    ]
+  },
+  {
+    "id": "javascript",
+    "name": "JavaScript",
+    "icon": "javascript",
+    "category": "Core Language",
+    "level": "90%",
+    "experience": "2+ Years",
+    "tagline": "Modern ES6+ logic, async pipelines & clean abstractions",
+    "description": "Strong command of modern JavaScript fundamentals including asynchronous programming, closures, DOM manipulation, and functional data transformations.",
+    "highlights": [
+      "Architected clean client-side state and API orchestration layers",
+      "Built interactive browser workflows and custom utility modules",
+      "Applied ES6+ patterns for maintainable, readable codebases"
+    ],
+    "tools": [
+      "ES6+",
+      "Async/Await",
+      "Fetch API",
+      "TypeScript Basics",
+      "Vite"
+    ]
+  },
+  {
+    "id": "nodejs",
+    "name": "Node.js",
+    "icon": "nodejs",
+    "category": "Backend & APIs",
+    "level": "85%",
+    "experience": "1.5+ Years",
+    "tagline": "Fast, scalable server-side services & REST APIs",
+    "description": "Developing backend services with Node.js and Express.js, handling authentication, third-party API integrations, media pipelines, and structured error handling.",
+    "highlights": [
+      "Built RESTful APIs powering e-commerce and dynamic CMS platforms",
+      "Implemented authentication, role-based access, and order workflows",
+      "Integrated ImageKit and external third-party service APIs"
+    ],
+    "tools": [
+      "Node.js",
+      "Express.js",
+      "REST APIs",
+      "JWT Auth",
+      "Middleware"
+    ]
+  },
+  {
+    "id": "mongodb",
+    "name": "MongoDB",
+    "icon": "mongodb",
+    "category": "Database Design",
+    "level": "84%",
+    "experience": "1.5+ Years",
+    "tagline": "Flexible document schemas & dynamic content storage",
+    "description": "Designing NoSQL schemas and aggregation pipelines with MongoDB and MongoDB Atlas for content management systems, e-commerce catalogs, and user data.",
+    "highlights": [
+      "Built a custom dynamic-content CMS backed by MongoDB from scratch",
+      "Structured product, cart, and order collections on MongoDB Atlas",
+      "Optimized queries and schema relationships for fast content delivery"
+    ],
+    "tools": [
+      "MongoDB",
+      "MongoDB Atlas",
+      "Mongoose",
+      "Aggregations",
+      "Schema Design"
+    ]
+  },
+  {
+    "id": "ai-rag",
+    "name": "AI & RAG",
+    "icon": "ai",
+    "category": "Artificial Intelligence",
+    "level": "80%",
+    "experience": "1+ Year",
+    "tagline": "Automated question generation & retrieval-augmented pipelines",
+    "description": "Integrating generative AI workflows into web products, including automated educational question generation and exploratory RAG (Retrieval-Augmented Generation) pipelines.",
+    "highlights": [
+      "Connected frontend assessment flows to AI question-generation APIs",
+      "Built exploratory RAG pipelines for current-affairs quiz generation",
+      "Designed prompt and response handling for reliable structured output"
+    ],
+    "tools": [
+      "RAG Pipelines",
+      "LLM APIs",
+      "Prompt Engineering",
+      "AI Quiz Gen"
+    ]
+  },
+  {
+    "id": "css-motion",
+    "name": "UI & Motion",
+    "icon": "design",
+    "category": "Visual Craft",
+    "level": "88%",
+    "experience": "2+ Years",
+    "tagline": "Expressive dark-gold aesthetics, keyframes & micro-interactions",
+    "description": "Crafting memorable user interfaces with custom CSS3 animations, SVG effects, scroll-linked motion, and tactile hover/selection states.",
+    "highlights": [
+      "Created scroll-driven project showcases and animated SVG backgrounds",
+      "Built custom keyframe animations and responsive grid/flex layouts",
+      "Focused on visual hierarchy, contrast, and interactive feedback"
+    ],
+    "tools": [
+      "CSS3",
+      "Framer Motion",
+      "SVG Animation",
+      "Responsive Design"
+    ]
+  },
+  {
+    "id": "git-deploy",
+    "name": "Git & Cloud",
+    "icon": "git",
+    "category": "DevOps & Workflow",
+    "level": "82%",
+    "experience": "2+ Years",
+    "tagline": "Version control, CI builds & production deployments",
+    "description": "Managing collaborative codebases with Git and GitHub, configuring Vite production builds, and shipping live full-stack web applications.",
+    "highlights": [
+      "Shipped and maintained multiple live production web platforms",
+      "Managed feature branches, clean commits, and build optimizations",
+      "Configured media CDN delivery and environment-based deployments"
+    ],
+    "tools": [
+      "Git",
+      "GitHub",
+      "Vite Build",
+      "ImageKit CDN",
+      "Vercel / Render"
+    ]
+  },
+  {
+    "id": "git-deploy",
+    "name": "Git & Cloud",
+    "icon": "git",
+    "category": "DevOps & Workflow",
+    "level": "82%",
+    "experience": "2+ Years",
+    "tagline": "Version control, CI builds & production deployments",
+    "description": "Managing collaborative codebases with Git and GitHub, configuring Vite production builds, and shipping live full-stack web applications.",
+    "highlights": [
+      "Shipped and maintained multiple live production web platforms",
+      "Managed feature branches, clean commits, and build optimizations",
+      "Configured media CDN delivery and environment-based deployments"
+    ],
+    "tools": [
+      "Git",
+      "GitHub",
+      "Vite Build",
+      "ImageKit CDN",
+      "Vercel / Render"
+    ]
+  }
+]

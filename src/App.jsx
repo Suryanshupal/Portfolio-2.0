@@ -6,6 +6,7 @@ import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import Footer from './components/Footer';
 import ProjectSection from './pages/ProjectSection';
+import SkillsSection from './pages/SkillsSection';
 
 const App = () => {
     const [hamClicked, setHamClicked]= useState(false)
@@ -21,6 +22,8 @@ const App = () => {
         <Route path="/" element={<Hero />} />
         {/* <Route path="/" element={} /> */}
         <Route path="/projects" element={<ProjectSection/>} />
+        <Route path="/skills" element={<SkillsSection />} />
+        <Route path="/skill" element={<SkillsSection />} />
       </Routes>
 
       {/* Footer can be shown always OR conditionally */}
