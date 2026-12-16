@@ -4,9 +4,10 @@ import PortfolioHeading from './PortfolioHeading';
 import '../style/navbar.css';
 import { GiHamburgerMenu } from "react-icons/gi";
 import { ImCross } from "react-icons/im";
+import { FiSun, FiMoon } from "react-icons/fi";
 import TopSlide from './TopSlider';
 
-const Navbar = ({ hamBurgerClicked, hamClicked ,setHamClicked }) => {
+const Navbar = ({ hamBurgerClicked, hamClicked, setHamClicked, theme = 'night', toggleTheme }) => {
   const [scrollPercent, setScrollPercent] = useState(0);
 
 
@@ -59,7 +60,11 @@ const Navbar = ({ hamBurgerClicked, hamClicked ,setHamClicked }) => {
       <TopSlide isVisible={hamClicked} setHamClicked={setHamClicked}/>        
       <div className='nav-text'>
         <Link to='/' onClick={setToFalse}>
-          <PortfolioHeading text="DevZone" scrollPercent={scrollPercent} colorChanged={hamClicked}/>
+          <PortfolioHeading
+            text="DevZone"
+            scrollPercent={scrollPercent}
+            colorChanged={hamClicked || theme === 'night'}
+          />
           {/* <span>.</span> */}
         </Link>
 
@@ -68,18 +73,47 @@ const Navbar = ({ hamBurgerClicked, hamClicked ,setHamClicked }) => {
         <div className='list'>
           <ul className={hideMenuItems ? 'fade-out' : 'fade-in'}>
             <Link to='/projects'>
-              <li onClick={setToFalse} style={{ color: hamClicked ? 'white' : 'black' , textDecoration:'none'}}>
+              <li
+                onClick={setToFalse}
+                style={{
+                  color: hamClicked || theme === 'night' ? '#fff6dc' : '#163024',
+                  textDecoration: 'none',
+                }}
+              >
                 {renderWaveText('Projects', 0)}
               </li>
             </Link>
             <Link to='/skills'>
-              <li onClick={setToFalse} style={{ color: hamClicked ? 'white' : 'black', textDecoration:'none'}}>
+              <li
+                onClick={setToFalse}
+                style={{
+                  color: hamClicked || theme === 'night' ? '#fff6dc' : '#163024',
+                  textDecoration: 'none',
+                }}
+              >
                 {renderWaveText('Skills', 8)}
-              </li>            
+              </li>
             </Link>
           </ul>
         </div>
-        <div onClick={onChange} className='ham'>{hamClicked ? <ImCross style={{ color: hamClicked ? 'white' : 'black'}} /> : <GiHamburgerMenu />}</div>
+        {toggleTheme && (
+          <button
+            type="button"
+            className="theme-toggle-btn"
+            onClick={toggleTheme}
+            aria-label={theme === 'night' ? 'Switch to Day theme' : 'Switch to Night theme'}
+            title={theme === 'night' ? 'Switch to Day theme' : 'Switch to Night theme'}
+          >
+            {theme === 'night' ? <FiSun /> : <FiMoon />}
+          </button>
+        )}
+        <div
+          onClick={onChange}
+          className='ham'
+          style={{ color: hamClicked || theme === 'night' ? '#f5d061' : '#163024' }}
+        >
+          {hamClicked ? <ImCross style={{ color: 'white' }} /> : <GiHamburgerMenu />}
+        </div>
       </div>
     </div>
   );

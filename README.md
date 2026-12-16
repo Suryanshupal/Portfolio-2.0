@@ -3,8 +3,8 @@ title: Suryanshu Portfolio
 emoji: 🌻
 colorFrom: yellow
 colorTo: gray
-sdk: docker
-app_port: 7860
+sdk: static
+pinned: false
 ---
 
 # React + Vite

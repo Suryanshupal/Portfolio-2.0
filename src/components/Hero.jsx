@@ -1,11 +1,18 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, motion as Motion, useScroll, useTransform } from 'framer-motion';
 import { HiOutlineDocumentText, HiOutlineDocumentDownload } from 'react-icons/hi';
 import ProjectCard from '../components/ProjectCard.jsx';
 import Footer from './Footer.jsx';
 import { projects } from '../pages/ProjectSection.jsx';
 import Img from '../assets/img3.jpg'
 import '../style/hero.css';
+
+const HERO_ROLES = [
+  "Full-Stack Developer",
+  "Frontend Enthusiast",
+  "Backend Builder",
+  "Tech Explorer"
+];
 
 const Hero = () => {
   const [isFooterVisible, setFooterVisible] = useState(false);
@@ -28,41 +35,65 @@ const Hero = () => {
   const footerRef = useRef(null);
   const sidebarRef = useRef(null);
   const projectRef = useRef(null);
-  const texts = [
-    "Full-Stack Developer",
-    "Frontend Enthusiast",
-    "Backend Builder",
-    "Tech Explorer"
-  ];
+  const journeyRef = useRef(null);
+  const [isMobile, setIsMobile] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth <= 900 : false
+  );
+  const [journeyProgress, setJourneyProgress] = useState(0);
 
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 900px)');
+    const updateMatch = () => setIsMobile(mq.matches);
+    updateMatch();
+    mq.addEventListener('change', updateMatch);
+    return () => mq.removeEventListener('change', updateMatch);
+  }, []);
+
+  const { scrollYProgress: mobilePanelProgress } = useScroll({
+    target: sidebarRef,
+    offset: ['start 95%', 'start 35%'],
+  });
+  const mobilePanelScale = useTransform(mobilePanelProgress, [0, 1], [0.9, 1]);
+  const mobilePanelY = useTransform(mobilePanelProgress, [0, 1], [48, 0]);
+  const mobilePanelOpacity = useTransform(mobilePanelProgress, [0, 0.35, 1], [0.35, 0.85, 1]);
+  const mobilePanelRotateX = useTransform(mobilePanelProgress, [0, 1], [12, 0]);
   const [index, setIndex] = useState(0);
   const [slideOffset, setSlideOffset] = useState(100); // 100% off-screen
 
   // Text cycling effect
   useEffect(() => {
     const interval = setInterval(() => {
-      setIndex(prev => (prev + 1) % texts.length);
+      setIndex(prev => (prev + 1) % HERO_ROLES.length);
     }, 3000);
     return () => clearInterval(interval);
   }, []);
 
   useEffect(() => {
     const handleScroll = () => {
-      if (!projectRef.current) return;
-      const rect = projectRef.current.getBoundingClientRect();
-      const triggerStart = 280; // project cards approaching top of viewport
-      const triggerEnd = -180;
+      if (projectRef.current) {
+        const rect = projectRef.current.getBoundingClientRect();
+        const triggerStart = 280; // project cards approaching top of viewport
+        const triggerEnd = -180;
 
-      const normalized = Math.min(
-        Math.max((triggerStart - rect.top) / (triggerStart - triggerEnd), 0),
-        1
-      );
-      setSlideOffset(100 - normalized * 100);
+        const normalized = Math.min(
+          Math.max((triggerStart - rect.top) / (triggerStart - triggerEnd), 0),
+          1
+        );
+        setSlideOffset(100 - normalized * 100);
+      }
+
+      if (journeyRef.current) {
+        const jRect = journeyRef.current.getBoundingClientRect();
+        const start = window.innerHeight * 0.85;
+        const end = window.innerHeight * 0.2;
+        const jNorm = Math.min(Math.max((start - jRect.top) / (start - end), 0), 1);
+        setJourneyProgress(jNorm);
+      }
     };
 
     handleScroll();
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
   }, []);
   useEffect(() => {
     const handleScroll = () => {
@@ -77,11 +108,24 @@ const Hero = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const sidebarStyle = {
-    transform: `translateX(${slideOffset}%)`,
-    position: isFooterVisible ? 'absolute' : 'fixed',
-    top: isFooterVisible ? `${document.body.scrollHeight - footerRef.current.offsetHeight - sidebarRef.current.offsetHeight}px` : '0',
-  };
+  const sidebarStyle = isMobile
+    ? {
+        scale: mobilePanelScale,
+        y: mobilePanelY,
+        opacity: mobilePanelOpacity,
+        rotateX: mobilePanelRotateX,
+        transformPerspective: 1000,
+      }
+    : {
+        transform: `translateX(${slideOffset}%)`,
+        position: isFooterVisible ? 'absolute' : 'fixed',
+        top:
+          isFooterVisible && footerRef.current && sidebarRef.current
+            ? `${document.body.scrollHeight - footerRef.current.offsetHeight - sidebarRef.current.offsetHeight}px`
+            : '0',
+      };
+
+  const activeStepPercent = isMobile ? journeyProgress * 100 : 100 - slideOffset;
 
 
   return (
@@ -94,7 +138,7 @@ const Hero = () => {
                 className="heading-slider"
                 style={{ transform: `translateY(-${index * 25}%)` }}
               >
-                {texts.map((text, i) => (
+                {HERO_ROLES.map((text, i) => (
                   <div className="heading-text" key={i}>
                     {text}
                   </div>
@@ -144,36 +188,40 @@ const Hero = () => {
           />
         ))}
       </div>
-      <div className="education-tracker" style={{ opacity: 1 - slideOffset / 100 }}>
+      <div
+        ref={journeyRef}
+        className="education-tracker"
+        style={{ opacity: isMobile ? 1 : 1 - slideOffset / 100 }}
+      >
         <h2>Journey</h2>
         <div className="tracker-bar-vertical">
           <div
             className="tracker-line"
-            style={{ height: `${85 - slideOffset * 0.85}%` }}
+            style={{ height: `${activeStepPercent * 0.85}%` }}
           ></div>
 
-          <div className={`tracker-step ${slideOffset <= 80 ? 'active' : ''}`}>
+          <div className={`tracker-step ${activeStepPercent >= 20 ? 'active' : ''}`}>
             <div className="circle"></div>
             <div className="tracker-info">
               <p className="tracker-title">B.Tech · SCRIET</p>
               <p className="tracker-year">2020-2024</p>
             </div>
           </div>
-          <div className={`tracker-step ${slideOffset <= 60 ? 'active' : ''}`}>
+          <div className={`tracker-step ${activeStepPercent >= 40 ? 'active' : ''}`}>
             <div className="circle"></div>
             <div className="tracker-info">
               <p className="tracker-title">JSChamps · Internship</p>
               <p className="tracker-year">2024-2025</p>
             </div>
           </div>
-          <div className={`tracker-step ${slideOffset <= 35 ? 'active' : ''}`}>
+          <div className={`tracker-step ${activeStepPercent >= 65 ? 'active' : ''}`}>
             <div className="circle"></div>
             <div className="tracker-info">
               <p className="tracker-title">Anveshai Innovations · Full-Stack Developer</p>
               <p className="tracker-year">2025</p>
             </div>
           </div>
-          <div className={`tracker-step ${slideOffset <= 15 ? 'active' : ''}`}>
+          <div className={`tracker-step ${activeStepPercent >= 85 ? 'active' : ''}`}>
             <div className="circle"></div>
             <div className="tracker-info">
               <p className="tracker-title">Anveshai Innovations · Full-Stack &amp; Agentic AI Engineer</p>
@@ -183,10 +231,11 @@ const Hero = () => {
         </div>
       </div>
 
-      <div
+      <Motion.div
         ref={sidebarRef}
         className="slide-in-panel"
-        style={sidebarStyle}>
+        style={sidebarStyle}
+      >
         <div className="slide-content">
           <div className="slide-glass-box">
             <h2>Who I am</h2>
@@ -203,12 +252,12 @@ const Hero = () => {
             <p>AI &amp; Agentic Workflows (RAG Pipelines, AI Question Generation)</p>
           </div>
         </div>
-      </div>
+      </Motion.div>
       <Footer ref={footerRef} />
 
       <AnimatePresence>
         {isResumeOpen && (
-          <motion.div
+          <Motion.div
             className="resume-modal-backdrop"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -216,7 +265,7 @@ const Hero = () => {
             transition={{ duration: 0.25 }}
             onClick={() => setResumeOpen(false)}
           >
-            <motion.div
+            <Motion.div
               className="resume-genie-window"
               onClick={(e) => e.stopPropagation()}
               initial={{
@@ -284,8 +333,8 @@ const Hero = () => {
                   title="Suryanshu Pal Resume"
                 />
               </div>
-            </motion.div>
-          </motion.div>
+            </Motion.div>
+          </Motion.div>
         )}
       </AnimatePresence>
 

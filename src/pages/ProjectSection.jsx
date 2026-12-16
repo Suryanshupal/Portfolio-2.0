@@ -1,6 +1,7 @@
-import React, { useState, useRef } from 'react';
-import { motion, useScroll, useTransform, useMotionValueEvent } from 'framer-motion';
+import React, { useState, useRef, useEffect } from 'react';
+import { motion as Motion, useScroll, useTransform, useMotionValueEvent } from 'framer-motion';
 import { FaGithub, FaExternalLinkAlt } from 'react-icons/fa';
+import Footer from '../components/Footer';
 import '../style/projectSection.css';
 import instituteImg from '../assets/project-institute.jpg';
 import dizeduImg from '../assets/project-dizedu.jpg';
@@ -81,9 +82,205 @@ export const projects = [
   },
 ];
 
+const DesktopProjectCard = ({ proj, index, totalMovers, scrollYProgress, customGaps }) => {
+  const overlapGap = -40;
+  const rangeStart = Math.max((index - 1) / totalMovers, 0);
+  const rangeEnd = index / totalMovers;
+  const nextEnd = Math.min((index + 1) / totalMovers, 1);
+  const finalY = -(index * overlapGap);
+
+  const firstOpacity = useTransform(scrollYProgress, [0, 1 / totalMovers], [1, 0.2]);
+  const y = useTransform(scrollYProgress, [rangeStart, rangeEnd], [customGaps[index], finalY]);
+  const lastOpacity = useTransform(scrollYProgress, [rangeStart, rangeStart + 0.08], [0.35, 1]);
+  const midOpacity = useTransform(
+    scrollYProgress,
+    [rangeStart, rangeStart + 0.08, rangeEnd, nextEnd],
+    [0.35, 1, 1, 0.2]
+  );
+
+  const cardContent = (
+    <>
+      <div className="card-media">
+        <img src={proj.image} alt={proj.title} />
+        <div className="card-media-overlay" />
+        <span className="card-badge">{proj.badge}</span>
+        <span className="card-index">#{String(proj.id).padStart(2, '0')}</span>
+      </div>
+
+      <div className="card-body">
+        <div className="card-title-row">
+          <h3>{proj.title}</h3>
+          <span className="card-type-pill">{proj.type}</span>
+        </div>
+
+        <div className="card-tech-list">
+          {proj.tech.map((item) => (
+            <span key={item} className="card-tech-chip">
+              {item}
+            </span>
+          ))}
+        </div>
+
+        <div className="card-meta-row">
+          <div className="card-meta-box">
+            <span className="meta-label">ROLE</span>
+            <span className="meta-value">{proj.role}</span>
+          </div>
+          <div className="card-meta-box">
+            <span className="meta-label">STATUS</span>
+            <span className="meta-value">{proj.status}</span>
+          </div>
+        </div>
+
+        <div className="project-links">
+          {proj.github ? (
+            <a
+              className="btn-github"
+              href={proj.github}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <FaGithub /> GitHub
+            </a>
+          ) : null}
+          <a
+            className="btn-visit"
+            href={proj.link}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <FaExternalLinkAlt /> Visit Live
+          </a>
+        </div>
+      </div>
+    </>
+  );
+
+  if (index === 0) {
+    return (
+      <Motion.div
+        className="project-card fixed-card"
+        style={{ opacity: firstOpacity }}
+      >
+        {cardContent}
+      </Motion.div>
+    );
+  }
+
+  return (
+    <Motion.div
+      className="project-card moving-card"
+      style={{
+        y,
+        opacity: index === totalMovers ? lastOpacity : midOpacity,
+        zIndex: index,
+      }}
+      transition={{ type: 'spring', stiffness: 50, damping: 25 }}
+    >
+      {cardContent}
+    </Motion.div>
+  );
+};
+
+const MobileProjectCard = ({ proj, index, onFocus }) => {
+  const cardRef = useRef(null);
+  const { scrollYProgress } = useScroll({
+    target: cardRef,
+    offset: ['start 92%', 'center center'],
+  });
+
+  const scale = useTransform(scrollYProgress, [0, 1], [0.9, 1]);
+  const y = useTransform(scrollYProgress, [0, 1], [44, 0]);
+  const rotateX = useTransform(scrollYProgress, [0, 1], [12, 0]);
+  const opacity = useTransform(scrollYProgress, [0, 0.35, 1], [0.35, 0.85, 1]);
+
+  return (
+    <Motion.article
+      ref={cardRef}
+      className="mobile-project-card"
+      style={{
+        scale,
+        y,
+        rotateX,
+        opacity,
+        transformPerspective: 1000,
+      }}
+      onViewportEnter={() => onFocus(index)}
+      viewport={{ amount: 0.5 }}
+    >
+      <div className="card-media">
+        <img src={proj.image} alt={proj.title} />
+        <div className="card-media-overlay" />
+        <span className="card-badge">{proj.badge}</span>
+        <span className="card-index">#{String(proj.id).padStart(2, '0')}</span>
+      </div>
+
+      <div className="card-body">
+        <div className="card-title-row">
+          <h3>{proj.title}</h3>
+          <span className="card-type-pill">{proj.type}</span>
+        </div>
+
+        <p className="mobile-card-description">{proj.description}</p>
+
+        <div className="card-tech-list">
+          {proj.tech.map((item) => (
+            <span key={item} className="card-tech-chip">
+              {item}
+            </span>
+          ))}
+        </div>
+
+        <div className="card-meta-row">
+          <div className="card-meta-box">
+            <span className="meta-label">ROLE</span>
+            <span className="meta-value">{proj.role}</span>
+          </div>
+          <div className="card-meta-box">
+            <span className="meta-label">STATUS</span>
+            <span className="meta-value">{proj.status}</span>
+          </div>
+        </div>
+
+        <div className="project-links">
+          {proj.github ? (
+            <a
+              className="btn-github"
+              href={proj.github}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <FaGithub /> GitHub
+            </a>
+          ) : null}
+          <a
+            className="btn-visit"
+            href={proj.link}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <FaExternalLinkAlt /> Visit Live
+          </a>
+        </div>
+      </div>
+    </Motion.article>
+  );
+};
+
 const ProjectSection = () => {
   const [activeIndex, setActiveIndex] = useState(0);
+  const [isMobile, setIsMobile] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth <= 900 : false
+  );
   const containerRef = useRef(null);
+
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 900px)');
+    const updateMatch = () => setIsMobile(mq.matches);
+    updateMatch();
+    mq.addEventListener('change', updateMatch);
+    return () => mq.removeEventListener('change', updateMatch);
+  }, []);
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -104,8 +301,11 @@ const ProjectSection = () => {
 
   const customGaps = [0, 1000, 1100, 1300, 1500];
 
+  const activeProject = projects[activeIndex] || projects[0];
+
   return (
-    <div className="project-section" ref={containerRef}>
+    <>
+      <div className={`project-section ${isMobile ? 'is-mobile' : ''}`} ref={containerRef}>
       {/* Animated golden waves over black rock background */}
       <div className="project-bg-effects" aria-hidden="true">
         <div className="gold-rock-shimmer" />
@@ -159,131 +359,71 @@ const ProjectSection = () => {
         </svg>
       </div>
 
-      {/* LEFT SIDE */}
-      <div className="project-left">
-        {projects.map((proj, index) => (
-          <div key={proj.id} className={`project-details ${index === activeIndex ? 'visible' : 'hidden'}`}>
-            <div className="details-top-meta">
-              <span className="details-badge">{proj.badge}</span>
-              <span className="details-status">{proj.status}</span>
+      {isMobile ? (
+        <div className="mobile-projects-wrapper">
+          <header className="mobile-projects-header">
+            <span className="mobile-projects-eyebrow">Selected Work</span>
+            <h1>Projects</h1>
+            <div className="mobile-active-indicator">
+              <span className="mobile-active-count">
+                {String(activeIndex + 1).padStart(2, '0')} / {String(projects.length).padStart(2, '0')}
+              </span>
+              <span className="mobile-active-title">{activeProject.badge}</span>
             </div>
-            <h2>{proj.title}</h2>
-            <p>{proj.description}</p>
-            <div className="details-tech-row">
-              {proj.tech.map((item) => (
-                <span key={item} className="details-tech-pill">
-                  {item}
-                </span>
-              ))}
-            </div>
+          </header>
+
+          <div className="mobile-projects-list">
+            {projects.map((proj, index) => (
+              <MobileProjectCard
+                key={proj.id}
+                proj={proj}
+                index={index}
+                onFocus={setActiveIndex}
+              />
+            ))}
           </div>
-        ))}
-      </div>
-
-      {/* RIGHT SIDE */}
-      <div className="project-right">
-        {projects.map((proj, index) => {
-          const cardContent = (
-            <>
-              <div className="card-media">
-                <img src={proj.image} alt={proj.title} />
-                <div className="card-media-overlay" />
-                <span className="card-badge">{proj.badge}</span>
-                <span className="card-index">#{String(proj.id).padStart(2, '0')}</span>
-              </div>
-
-              <div className="card-body">
-                <div className="card-title-row">
-                  <h3>{proj.title}</h3>
-                  <span className="card-type-pill">{proj.type}</span>
+        </div>
+      ) : (
+        <>
+          {/* LEFT SIDE */}
+          <div className="project-left">
+            {projects.map((proj, index) => (
+              <div key={proj.id} className={`project-details ${index === activeIndex ? 'visible' : 'hidden'}`}>
+                <div className="details-top-meta">
+                  <span className="details-badge">{proj.badge}</span>
+                  <span className="details-status">{proj.status}</span>
                 </div>
-
-                <div className="card-tech-list">
+                <h2>{proj.title}</h2>
+                <p>{proj.description}</p>
+                <div className="details-tech-row">
                   {proj.tech.map((item) => (
-                    <span key={item} className="card-tech-chip">
+                    <span key={item} className="details-tech-pill">
                       {item}
                     </span>
                   ))}
                 </div>
-
-                <div className="card-meta-row">
-                  <div className="card-meta-box">
-                    <span className="meta-label">ROLE</span>
-                    <span className="meta-value">{proj.role}</span>
-                  </div>
-                  <div className="card-meta-box">
-                    <span className="meta-label">STATUS</span>
-                    <span className="meta-value">{proj.status}</span>
-                  </div>
-                </div>
-
-                <div className="project-links">
-                  {proj.github ? (
-                    <a
-                      className="btn-github"
-                      href={proj.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      <FaGithub /> GitHub
-                    </a>
-                  ) : null}
-                  <a
-                    className="btn-visit"
-                    href={proj.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <FaExternalLinkAlt /> Visit Live
-                  </a>
-                </div>
               </div>
-            </>
-          );
+            ))}
+          </div>
 
-          if (index === 0) {
-            const firstOpacity = useTransform(scrollYProgress, [0, 1 / totalMovers], [1, 0.2]);
-
-            return (
-              <motion.div
+          {/* RIGHT SIDE */}
+          <div className="project-right">
+            {projects.map((proj, index) => (
+              <DesktopProjectCard
                 key={proj.id}
-                className="project-card fixed-card"
-                style={{ opacity: firstOpacity }}
-              >
-                {cardContent}
-              </motion.div>
-            );
-          }
-
-          const overlapGap = -40;
-          const rangeStart = (index - 1) / totalMovers;
-          const rangeEnd = index / totalMovers;
-          const nextEnd = Math.min((index + 1) / totalMovers, 1);
-          const finalY = -(index * overlapGap);
-
-          const y = useTransform(scrollYProgress, [rangeStart, rangeEnd], [customGaps[index], finalY]);
-          const opacity =
-            index === totalMovers
-              ? useTransform(scrollYProgress, [rangeStart, rangeStart + 0.08], [0.35, 1])
-              : useTransform(
-                  scrollYProgress,
-                  [rangeStart, rangeStart + 0.08, rangeEnd, nextEnd],
-                  [0.35, 1, 1, 0.2]
-                );
-
-          return (
-            <motion.div
-              key={proj.id}
-              className="project-card moving-card"
-              style={{ y, opacity, zIndex: index }}
-              transition={{ type: 'spring', stiffness: 50, damping: 25 }}
-            >
-              {cardContent}
-            </motion.div>
-          );
-        })}
+                proj={proj}
+                index={index}
+                totalMovers={totalMovers}
+                scrollYProgress={scrollYProgress}
+                customGaps={customGaps}
+              />
+            ))}
+          </div>
+        </>
+      )}
       </div>
-    </div>
+      <Footer />
+    </>
   );
 };
 

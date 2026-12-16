@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion as Motion, AnimatePresence } from 'framer-motion';
 import '../style/topSlide.css';
 
 const listItems = [
@@ -14,11 +14,11 @@ const listItems = [
   },
   {
     item:'About Us',
-    path:'/project'
+    path:'/projects'
   },
   {
     item:'Contact Us',
-    path:'/project'
+    path:'/projects'
   }
 ];
 
@@ -29,7 +29,7 @@ const TopSlide = ({ isVisible ,setHamClicked}) => {
   return (
     <AnimatePresence>
       {isVisible && (
-        <motion.div
+        <Motion.div
           className="overlay"
           initial={{ y: '-100%' }}
           animate={{ y: '0%' }}
@@ -39,7 +39,7 @@ const TopSlide = ({ isVisible ,setHamClicked}) => {
           {/* <h1>This is the Overlay Content!</h1> */}
           <ul>
             {listItems.map((item, index) => (
-              <motion.li
+              <Motion.li
                 onClick={setToFalse}
                 key={index}
                 initial={{ y: -100, opacity: 0 }}
@@ -51,12 +51,12 @@ const TopSlide = ({ isVisible ,setHamClicked}) => {
                 }}
               >
                 <Link to={item.path}>
-                  <button class="glow-on-hover" type="button">{item.item}</button>                
+                  <button className="glow-on-hover" type="button">{item.item}</button>                
                 </Link>
-              </motion.li>
+              </Motion.li>
             ))}
           </ul>
-        </motion.div>
+        </Motion.div>
       )}
     </AnimatePresence>
   );

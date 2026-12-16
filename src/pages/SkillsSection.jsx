@@ -17,6 +17,7 @@ import {
   FaCloud,
 } from 'react-icons/fa';
 import skillsData from '../data/skills.json';
+import Footer from '../components/Footer';
 import '../style/skillsSection.css';
 
 const ICON_MAP = {
@@ -82,7 +83,8 @@ const SkillsSection = () => {
   const petalHeight = totalSkills > 9 ? 172 : 184;
 
   return (
-    <section className="skills-page">
+    <>
+      <section className="skills-page">
       <div className="skills-bg-glow" aria-hidden="true" />
 
       <header className="skills-header">
@@ -258,7 +260,9 @@ const SkillsSection = () => {
           )}
         </AnimatePresence>
       </div>
-    </section>
+      </section>
+      <Footer />
+    </>
   );
 };
 
