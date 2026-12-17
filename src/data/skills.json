@@ -150,27 +150,5 @@
       "ImageKit CDN",
       "Vercel / Render"
     ]
-  },
-  {
-    "id": "git-deploy",
-    "name": "Git & Cloud",
-    "icon": "git",
-    "category": "DevOps & Workflow",
-    "level": "82%",
-    "experience": "2+ Years",
-    "tagline": "Version control, CI builds & production deployments",
-    "description": "Managing collaborative codebases with Git and GitHub, configuring Vite production builds, and shipping live full-stack web applications.",
-    "highlights": [
-      "Shipped and maintained multiple live production web platforms",
-      "Managed feature branches, clean commits, and build optimizations",
-      "Configured media CDN delivery and environment-based deployments"
-    ],
-    "tools": [
-      "Git",
-      "GitHub",
-      "Vite Build",
-      "ImageKit CDN",
-      "Vercel / Render"
-    ]
   }
 ]
